@@ -1,0 +1,1 @@
+import{st as e}from"./workspace-identity-CkANI7pq.js";var t=e(`minus`,[[`path`,{d:`M5 12h14`,key:`1ays0h`}]]);export{t};
