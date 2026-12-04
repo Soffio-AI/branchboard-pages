@@ -28,7 +28,7 @@ ul{padding-left:20px}
 <div class="wrap">
 <header><a class="brand" href="/"><span class="mark">F</span>Folio</a><a href="/" class="muted">Back to Folio</a></header>
 <h1>Privacy Policy</h1>
-<p class="muted">Last updated 30 November 2026</p>
+<p class="muted">Last updated 4 December 2026</p>
 
 <p>Folio is a workspace for writing ad briefs, matching ad results to those briefs, and learning from what worked. This page explains what information Folio keeps, why, and the choices you have.</p>
 
@@ -36,11 +36,15 @@ ul{padding-left:20px}
 <ul>
 <li><b>Your account:</b> your name, email address and, if you use a password, a securely hashed version of it. If you sign in with Google, we receive your name, email address and profile picture from Google. We don't receive your Google password or access to anything else in your Google account.</li>
 <li><b>What you put in Folio:</b> briefs, comments, files and images you upload, ad names, and ad results you import (for example spend and return on ad spend from an Ads Manager export).</li>
-<li><b>Meta ad accounts you connect:</b> if you connect Meta, a Meta business admin chooses which ad accounts (and, if you let Folio create ads, which Facebook Pages) Folio can use. Folio receives an access token, which we store encrypted and use only for what's described here. To show results, Folio reads ad results: ad names and IDs, campaign and ad set names, and daily spend, purchases, purchase value, impressions and clicks. We don't read data about the people who see your ads.
-<br><b>Creating ads (only if you choose it):</b> if an admin clicks Allow Folio to create ads, Folio can turn your approved videos into ads in that ad account. This happens only when someone on your team who can edit Ads &amp; results picks the videos and clicks Launch. For each video, Folio uploads it to the ad account and creates one ad in the campaign and ad set they chose, with the Page, text and link they chose. Ads are created paused unless they choose Active and confirm. To do this, Folio reads the ad account's campaign and ad set names and the Pages it can advertise as, and keeps a record of each ad it made (its Meta IDs, name, the text and link used, and who launched it). Folio never changes, turns on, pauses or deletes ads that already exist, and never creates campaigns, ad sets, audiences or budgets.
-<br>If a workspace owner or Admin turns on ad results for an AI connector key, your Meta ad results can be sent to the AI tools you connect to Folio with that key.</li>
+<li><b>Meta ad accounts you connect:</b> if you connect Meta, a Meta business admin chooses which ad accounts (and, if you let Folio create ads, which Facebook Pages) Folio can use. Folio receives an access token, which we store encrypted and use only for what's described here. To show results, Folio reads ad results: ad names and IDs, campaign and ad set names and IDs, and daily spend, purchases, purchase value, impressions, clicks and video plays. We don't read data about the people who see your ads, apart from comments they leave on your ads if you turn that on (below).
+<br><b>Creating ads (only if you choose it):</b> if an admin clicks Allow Folio to create ads, Folio can turn your approved videos into ads in that ad account. This happens only when someone on your team who can edit Ads &amp; results picks the videos and clicks Launch. For each video, Folio uploads it to the ad account and creates one ad in the campaign and ad set they chose, with the Page, text and link they chose. Ads are created paused unless they choose Active and confirm. To do this, Folio reads the ad account's campaign and ad set names and the Pages it can advertise as (with the Instagram account linked to each Page: its ID and username), and keeps a record of each ad it made (its Meta IDs, name, the text and link used, and who launched it). Folio never changes, turns on, pauses or deletes ads that already exist, and never creates campaigns, ad sets, audiences or budgets.
+<br>If a workspace owner or Admin turns on ad results for an AI connector key, your Meta ad results can be sent to the AI tools you connect to Folio with that key.
+<br><b>Comments on your ads (only if you choose it):</b> if you add &ldquo;Comments on our ads&rdquo; in Customer voice, Folio reads the comments people leave on your own Facebook and Instagram ads (the text, likes and date) to find what customers say. We keep the comment text, not who wrote it.
+<br><b>Your plan:</b> Folio uses the total spend of your connected ad accounts over the last 30 days to check which plan fits your workspace (see Paying in our <a href="/terms/">Terms</a>).</li>
+<li><b>GoHighLevel (only if you connect it):</b> for local service brands, Folio reads deals from GoHighLevel and the ad each lead came from, and keeps only each deal's status, stage, value and matched ad. It never keeps a lead's name, email or phone number. Folio never writes to GoHighLevel.</li>
+<li><b>Payments and referrals:</b> payments are handled by Stripe; Folio never sees your card number. If you join the referral program, we keep the email you want payouts sent to.</li>
 <li><b>Share links:</b> when you open a brief someone shared with you, we record your name, email and when you opened it, so the person who shared it can see who has access.</li>
-<li><b>AI features:</b> when you choose an AI feature (such as drafting learnings or ways to iterate), the relevant brief and ad details are sent to our AI provider to produce the result. We count how many times you use AI features each day.</li>
+<li><b>AI features:</b> when you choose an AI feature (such as drafting learnings or ways to iterate), the relevant brief and ad details are sent to the AI provider that runs that feature to produce the result. We count how many times you use AI features each day.</li>
 <li><b>Basic technical data:</b> information needed to keep you signed in and to keep the service secure, such as session tokens.</li>
 </ul>
 
@@ -49,6 +53,7 @@ ul{padding-left:20px}
 <li>To run Folio: sign you in, save your work, show it to the people you choose, and match imported results to your ads.</li>
 <li>To keep Folio secure and prevent abuse.</li>
 <li>To contact you about your account, for example to confirm your email or reset your password.</li>
+<li>If you create a workspace, to send you a few follow-up emails about finishing sign-up, your free trial and your subscription. Every one has an unsubscribe link.</li>
 </ul>
 <p>We don't sell your information, and we don't use your briefs or results to advertise to you.</p>
 
@@ -56,7 +61,7 @@ ul{padding-left:20px}
 <ul>
 <li><b>Your team:</b> people the workspace owner adds to the team can see the team's briefs and results.</li>
 <li><b>People you share with:</b> anyone you send a share link to can, after signing in, view and comment on what that link covers.</li>
-<li><b>Service providers</b> that host and run Folio for us: Supabase (database, file storage and sign-in), GitHub (website hosting), Google (sign-in, if you choose it), Meta (ad results, only if you connect it) Anthropic (AI features, only when you use them) and Microsoft Clarity (records how visitors click and scroll on our site so we can make it easier to use; when you're signed in, the text on your screen, such as your briefs and brand data, is hidden from these recordings; see <a href="https://privacy.microsoft.com/privacystatement">Microsoft's privacy statement</a>). They may only use your information to provide their service to us.</li>
+<li><b>Service providers</b> that host and run Folio for us: Supabase (database, file storage and sign-in), GitHub (website hosting), Google (sign-in, if you choose it), Meta (ad results and creating ads, only if you connect it), GoHighLevel (deals, only if you connect it), Stripe (payments), Resend (sending Folio's notification and summary emails), Anthropic and OpenAI (AI features), Twelve Labs (watching video ads for AI features), Apify (fetching public web pages, reviews and ad videos from links you add), YouTube (public video comments, if you add a YouTube source), Loops (sends our follow-up emails to workspace owners; it receives your email address, first name, workspace name and plan details) and Microsoft Clarity (records how visitors click and scroll on our site so we can make it easier to use; when you're signed in, the text on your screen, such as your briefs and brand data, is hidden from these recordings; see <a href="https://privacy.microsoft.com/privacystatement">Microsoft's privacy statement</a>). They may only use your information to provide their service to us.</li>
 <li>Authorities, if the law requires it.</li>
 </ul>
 
