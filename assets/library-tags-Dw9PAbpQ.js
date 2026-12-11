@@ -1,0 +1,1 @@
+var e=[{key:`style`,label:`Edit style`},{key:`angle`,label:`Angle`},{key:`hook`,label:`Hook type`},{key:`industry`,label:`Industry`},{key:`other`,label:`Other`}];export{e as t};
