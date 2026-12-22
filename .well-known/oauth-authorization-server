@@ -1,5 +1,5 @@
 {
- "issuer": "https://folio-app.co",
+ "issuer": "https://soffio.ai",
  "authorization_endpoint": "https://dlymhheyxypuekhiidts.supabase.co/functions/v1/branchboard-api/oauth/authorize",
  "token_endpoint": "https://dlymhheyxypuekhiidts.supabase.co/functions/v1/branchboard-api/oauth/token",
  "registration_endpoint": "https://dlymhheyxypuekhiidts.supabase.co/functions/v1/branchboard-api/oauth/register",
@@ -27,5 +27,5 @@
   "S256"
  ],
  "authorization_response_iss_parameter_supported": true,
- "service_documentation": "https://folio-app.co/#/settings/integrations"
+ "service_documentation": "https://soffio.ai/#/settings/integrations"
 }
