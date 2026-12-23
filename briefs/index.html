@@ -1,22 +1,96 @@
-<!doctype html><html lang="en" data-theme="light"><head><meta charset="UTF-8"/><meta name="color-scheme" content="light dark"/><style>html{background:#fff}@media(prefers-color-scheme:dark){html:not([data-theme="light"]){background:#101011}}html[data-theme="dark"]{background:#101011}html[data-setting-up][data-setting-up]{background:#F6F3EC}@media(prefers-color-scheme:dark){html[data-setting-up]:not([data-theme="light"]){background:#0A0B14}}html[data-setting-up][data-theme="dark"]{background:#0A0B14}</style><script>try{var t=localStorage.getItem("folio:theme");if(t==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){}try{if(sessionStorage.getItem("folio:setting-up")==="1")document.documentElement.setAttribute("data-setting-up","")}catch(e){}</script><script>/* Early start (see github-pages/early-fetch.ts): while the app's code downloads, ask for the data Briefs opens with, so it is already here when the app asks. Only reads, only for the person already signed in on this device. */try{(function(u,k){if(!/^https:/.test(u)||!k)return;var ls=localStorage,raw=ls.getItem("sb-"+new URL(u).hostname.split(".")[0]+"-auth-token"),s=raw&&JSON.parse(raw);if(!s||!s.access_token||!(s.expires_at*1e3>Date.now()+6e4))return;var uid=ls.getItem("folio:cache:last"),me=s.user&&s.user.id,tk="folio:team:"+me,tm=new URLSearchParams(location.search).get("team")||sessionStorage.getItem("folio:team-link")||sessionStorage.getItem(tk)||ls.getItem(tk);tm=tm&&/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(tm)?tm.toLowerCase():null;var p=uid&&uid===me&&JSON.parse(ls.getItem("folio:cache:"+uid+(tm?"@"+tm:"")+":profile")||"null");var E=window.__folioEarly={token:s.access_token,team:tm,entries:{}},h={Authorization:"Bearer "+s.access_token,apikey:k};if(tm)h["X-Folio-Workspace"]=tm;function go(m,path,body){var key=m+" "+path+" "+(body||"");E.entries[key]=fetch(u+"/functions/v1/branchboard-api"+path,{method:m,headers:body?Object.assign({"Content-Type":"application/json"},h):h,body:body,credentials:"omit"}).then(function(r){E.entries[key+"@"]=Date.now();return r},function(){return null})}go("GET","/api/profile");go("GET","/api/briefs");go("POST","/api/briefs",'{"action":"listFolders"}');go("POST","/api/briefs",'{"action":"listPins"}');if(p&&p.userId===uid&&!/^#\/(b|f|brand|library)\//.test(location.hash)){var b=new URLSearchParams(location.search).get("brand")||ls.getItem("folio:active-brand:"+uid+":"+(p.workspaceId||uid));go("POST","/api/briefs",JSON.stringify(b?{action:"listBoards",brandId:b}:{action:"listBoards"}));var q=b?"brand="+encodeURIComponent(b):"",x=location.hash;if(/^#\/submissions(\/|\?|$)/.test(x)){go("GET","/api/submissions?"+q);go("GET","/api/meta")}if(/^#\/(ads|analytics)(\/|\?|$)/.test(x)){go("GET","/api/submissions?ads=1"+(q&&"&"+q));go("GET","/api/meta")}if(b&&/^#\/library\/?$/.test(x))go("GET","/api/library?"+q)}})("https://dlymhheyxypuekhiidts.supabase.co","sb_publishable_CIZHFdKKTE5QavcbTcW5gw_OqJvMb5S")}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/><link rel="icon" href="/favicon.ico?v=3" sizes="32x32"/><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3"/><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"/><title>Soffio</title>  <script type="module" crossorigin src="/assets/briefs-U5OlGGON.js"></script>
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="UTF-8"/><meta name="color-scheme" content="light dark"/><style>html{background:#fff}@media(prefers-color-scheme:dark){html:not([data-theme="light"]){background:#101011}}html[data-theme="dark"]{background:#101011}html[data-setting-up][data-setting-up]{background:#F6F3EC}@media(prefers-color-scheme:dark){html[data-setting-up]:not([data-theme="light"]){background:#0A0B14}}html[data-setting-up][data-theme="dark"]{background:#0A0B14}</style><script>try{var t=localStorage.getItem("folio:theme");if(t==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){}try{if(sessionStorage.getItem("folio:setting-up")==="1")document.documentElement.setAttribute("data-setting-up","")}catch(e){}</script><script>/* Early start (see github-pages/early-fetch.ts): while the app's code downloads, ask for the data Briefs opens with, so it is already here when the app asks. Only reads, only for the person already signed in on this device. */try{(function(u,k){if(!/^https:/.test(u)||!k)return;var ls=localStorage,raw=ls.getItem("sb-"+new URL(u).hostname.split(".")[0]+"-auth-token"),s=raw&&JSON.parse(raw);if(!s||!s.access_token||!(s.expires_at*1e3>Date.now()+6e4))return;var uid=ls.getItem("folio:cache:last"),me=s.user&&s.user.id,tk="folio:team:"+me,tm=new URLSearchParams(location.search).get("team")||sessionStorage.getItem("folio:team-link")||sessionStorage.getItem(tk)||ls.getItem(tk);tm=tm&&/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(tm)?tm.toLowerCase():null;var p=uid&&uid===me&&JSON.parse(ls.getItem("folio:cache:"+uid+(tm?"@"+tm:"")+":profile")||"null");var E=window.__folioEarly={token:s.access_token,team:tm,entries:{}},h={Authorization:"Bearer "+s.access_token,apikey:k};if(tm)h["X-Folio-Workspace"]=tm;function go(m,path,body){var key=m+" "+path+" "+(body||"");E.entries[key]=fetch(u+"/functions/v1/branchboard-api"+path,{method:m,headers:body?Object.assign({"Content-Type":"application/json"},h):h,body:body,credentials:"omit"}).then(function(r){E.entries[key+"@"]=Date.now();return r},function(){return null})}go("GET","/api/profile");go("GET","/api/briefs");go("POST","/api/briefs",'{"action":"listFolders"}');go("POST","/api/briefs",'{"action":"listPins"}');if(p&&p.userId===uid&&!/^#\/(b|f|brand|library)\//.test(location.hash)){var b=new URLSearchParams(location.search).get("brand")||ls.getItem("folio:active-brand:"+uid+":"+(p.workspaceId||uid));go("POST","/api/briefs",JSON.stringify(b?{action:"listBoards",brandId:b}:{action:"listBoards"}));var q=b?"brand="+encodeURIComponent(b):"",x=location.hash;if(/^#\/submissions(\/|\?|$)/.test(x)){go("GET","/api/submissions?"+q);go("GET","/api/meta")}if(/^#\/(ads|analytics)(\/|\?|$)/.test(x)){go("GET","/api/submissions?ads=1"+(q&&"&"+q));go("GET","/api/meta")}if(b&&/^#\/library\/?$/.test(x))go("GET","/api/library?"+q)}})("https://dlymhheyxypuekhiidts.supabase.co","sb_publishable_CIZHFdKKTE5QavcbTcW5gw_OqJvMb5S")}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/><link rel="icon" href="/favicon.ico?v=3" sizes="32x32"/><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3"/><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"/><title>Soffio</title>  <script type="module" crossorigin src="/assets/briefs-nQ9LpFnO.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-B7jIjNVB.js">
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-iJ-6Fn-a.js">
-  <link rel="modulepreload" crossorigin href="/assets/core-B9ZHGdwg.js">
-  <link rel="modulepreload" crossorigin href="/assets/icons-Bb7kepMg.js">
-  <link rel="modulepreload" crossorigin href="/assets/workspace-common-DjAbCbAb.js">
-  <link rel="modulepreload" crossorigin href="/assets/sync-time-CoRrXkN2.js">
+  <link rel="modulepreload" crossorigin href="/assets/core-DdltwD36.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-Dbr93sl5.js">
+  <link rel="modulepreload" crossorigin href="/assets/workspace-common-BTOm-OT7.js">
+  <link rel="modulepreload" crossorigin href="/assets/sync-time-oHjzxTvo.js">
   <link rel="modulepreload" crossorigin href="/assets/doc-2GSNGTwh.js">
-  <link rel="modulepreload" crossorigin href="/assets/store-CTVmbX68.js">
-  <link rel="modulepreload" crossorigin href="/assets/thumbnails-Bhmy53nq.js">
-  <link rel="modulepreload" crossorigin href="/assets/home-work-DBctYcE-.js">
-  <link rel="modulepreload" crossorigin href="/assets/claim-limits-a_tmhjpn.js">
-  <link rel="modulepreload" crossorigin href="/assets/field-ACVg5Wd9.js">
-  <link rel="modulepreload" crossorigin href="/assets/TestPlan-B5Zrjq3i.js">
-  <link rel="modulepreload" crossorigin href="/assets/results-tabs-iK3zsfs6.js">
+  <link rel="modulepreload" crossorigin href="/assets/store-D3LKQEhF.js">
+  <link rel="modulepreload" crossorigin href="/assets/thumbnails-VS5r_umS.js">
+  <link rel="modulepreload" crossorigin href="/assets/home-work-BRzG_4IO.js">
+  <link rel="modulepreload" crossorigin href="/assets/claim-limits-CyR51KMf.js">
+  <link rel="modulepreload" crossorigin href="/assets/field-CQ8meYjr.js">
+  <link rel="modulepreload" crossorigin href="/assets/TestPlan-DmffsOfd.js">
+  <link rel="modulepreload" crossorigin href="/assets/results-tabs-SzqP5YO3.js">
   <link rel="modulepreload" crossorigin href="/assets/brand-setup-Bo9wikmS.js">
   <link rel="modulepreload" crossorigin href="/assets/library-tags-F9TS2Zsk.js">
-  <link rel="modulepreload" crossorigin href="/assets/first-run-ny7ch3UV.js">
+  <link rel="modulepreload" crossorigin href="/assets/first-run-vc97d-jt.js">
   <link rel="stylesheet" crossorigin href="/assets/core-B_FTNA67.css">
   <link rel="stylesheet" crossorigin href="/assets/TestPlan-CJIHZ_dU.css">
   <link rel="stylesheet" crossorigin href="/assets/briefs-BaQ_0heP.css">
-<script>try{for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))document.documentElement.setAttribute("data-clarity-mask","True")}catch(e){}(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zlm0vxm0ef");</script><script>/* Speed: start downloading this address's own code now (scripts/build-pages.mjs). */try{(function(k,m){var s=false;try{var t=k&&JSON.parse(localStorage.getItem(k)||"null");s=!!(t&&(t.access_token||t.refresh_token))}catch(e){}var h=location.hash,p=(h.slice(1)||"/").split("?")[0],home=location.pathname==="/";m.forEach(function(r){if(r[0]!==s||!new RegExp(r[1]).test(home?p:h))return;r[2].forEach(function(f){var l=document.createElement("link");l.rel="modulepreload";l.crossOrigin="";l.href=f;document.head.appendChild(l)})})})("sb-dlymhheyxypuekhiidts-auth-token",[[true,"^#\\/(ads|analytics)(\\b|\\/|\\?|$)",["/assets/ResultsPage-BlCRKcW1.js","/assets/SubmitVideo-Dy4wS2F5.js","/assets/checklists-Sk-hWdFc.js","/assets/CreativeThumb-DNDr1DUo.js","/assets/fading-fbXtGzYO.js","/assets/LabsVariation-CeJbjhZt.js","/assets/labels-VnVfGoaD.js","/assets/LeaderboardPage-Cfwn5q4z.js","/assets/team-stats-Etf8irfw.js","/assets/meta-13tnDQHi.js","/assets/StoreStats-B9Q-OgVW.js","/assets/TierChip-BIwPuHaJ.js","/assets/top-ads-model-iF4WjHuc.js","/assets/video-watch-model-2mRlPMi0.js"]],[true,"^#\\/learnings(\\b|\\/|\\?|$)",["/assets/LearningsPage-DzJUGPBw.js","/assets/LabsVariation-CeJbjhZt.js","/assets/labels-VnVfGoaD.js","/assets/CreativeThumb-DNDr1DUo.js","/assets/StoreStats-B9Q-OgVW.js","/assets/brain-model-C0cd3g3-.js","/assets/team-stats-Etf8irfw.js"]],[true,"^#\\/submissions(\\b|\\/|\\?|$)",["/assets/SubmissionsPage-ChRvCoCT.js","/assets/SubmitVideo-Dy4wS2F5.js","/assets/checklists-Sk-hWdFc.js","/assets/CreativeThumb-DNDr1DUo.js","/assets/SubmissionReview-Cnnnkp2X.js","/assets/UploadCard-KUpnjg16.js"]],[true,"^#\\/leaderboard(\\b|\\/|\\?|$)",["/assets/ResultsPage-BlCRKcW1.js","/assets/SubmitVideo-Dy4wS2F5.js","/assets/checklists-Sk-hWdFc.js","/assets/CreativeThumb-DNDr1DUo.js","/assets/fading-fbXtGzYO.js","/assets/LabsVariation-CeJbjhZt.js","/assets/labels-VnVfGoaD.js","/assets/LeaderboardPage-Cfwn5q4z.js","/assets/team-stats-Etf8irfw.js","/assets/meta-13tnDQHi.js","/assets/StoreStats-B9Q-OgVW.js","/assets/TierChip-BIwPuHaJ.js","/assets/top-ads-model-iF4WjHuc.js","/assets/video-watch-model-2mRlPMi0.js"]],[true,"^#\\/library(\\/|\\?|$)",["/assets/LibraryPage-C__hKs5z.js","/assets/reference-fill-DcHjgryk.js","/assets/video-watch-model-2mRlPMi0.js"]]])}catch(e){}</script></head><body><div id="root"></div></body></html>
+<script>(function (w, d) {
+  var KEY = 'soffio:recording', NINE_MONTHS = 270 * 864e5, bar = null, started = false;
+
+  function saved() {
+    try {
+      var v = JSON.parse(w.localStorage.getItem(KEY) || 'null');
+      return v && (v.answer === 'yes' || v.answer === 'no') && v.at <= Date.now() && Date.now() - v.at < NINE_MONTHS ? v.answer : null;
+    } catch (e) { return null; }
+  }
+  function signedIn() {
+    try { for (var i = 0; i < w.localStorage.length; i++) if (/^sb-.*-auth-token$/.test(w.localStorage.key(i))) return true; } catch (e) { /* storage blocked */ }
+    return d.documentElement.getAttribute('data-clarity-mask') === 'True';
+  }
+  function clearCookies() {
+    var host = w.location.hostname.replace(/^www\./, '');
+    ['_clck', '_clsk'].forEach(function (n) {
+      ['', ';domain=' + host, ';domain=.' + host].forEach(function (where) { d.cookie = n + '=;path=/;max-age=0' + where; });
+    });
+  }
+  function start() {
+    if (started) return;
+    started = true;
+    if (signedIn()) d.documentElement.setAttribute('data-clarity-mask', 'True');
+    w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+    w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    var s = d.createElement('script');
+    s.async = true;
+    s.src = 'https://www.clarity.ms/tag/zlm0vxm0ef';
+    d.head.appendChild(s);
+  }
+  function close() { if (bar) { bar.remove(); bar = null; } }
+  function answer(a) {
+    try { w.localStorage.setItem(KEY, JSON.stringify({ answer: a, at: Date.now() })); } catch (e) { /* asked again next visit */ }
+    close();
+    if (a === 'yes') return start();
+    if (started) { w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); w.clarity('stop'); }
+    clearCookies();
+  }
+  function button(text, a) {
+    var b = d.createElement('button');
+    b.type = 'button'; b.textContent = text;
+    b.addEventListener('click', function () { answer(a); });
+    return b;
+  }
+  function ask() {
+    if (bar) return;
+    var css = d.createElement('style'), p = d.createElement('p'), link = d.createElement('a'), row = d.createElement('div');
+    css.textContent = '#soffio-recording{position:fixed;z-index:2147483000;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));box-sizing:border-box;padding:16px;border:1px solid #d9d9de;border-radius:14px;background:#fff;color:#111112;box-shadow:0 8px 28px rgba(0,0,0,.14);font:15px/1.45 "Hanken Grotesk Variable",system-ui,sans-serif}'
+      + '#soffio-recording p{margin:0 0 12px;color:inherit;font-size:15px}#soffio-recording a{color:inherit;text-decoration:underline}#soffio-recording div{display:flex;gap:8px}'
+      + '#soffio-recording button{flex:1;min-height:44px;padding:0 12px;border:1px solid #111112;border-radius:10px;background:#fff;color:#111112;font:inherit;font-weight:600;cursor:pointer}#soffio-recording button:hover{background:#f1f1f3}#soffio-recording button:focus-visible{outline:3px solid #6b8afd;outline-offset:2px}'
+      + '[data-theme="dark"] #soffio-recording{background:#1b1b1d;color:#f1f1f2;border-color:#3a3a40}[data-theme="dark"] #soffio-recording button{background:#1b1b1d;color:#f1f1f2;border-color:#f1f1f2}[data-theme="dark"] #soffio-recording button:hover{background:#2a2a2e}'
+      + '@media(prefers-color-scheme:dark){html:not([data-theme]) #soffio-recording{background:#1b1b1d;color:#f1f1f2;border-color:#3a3a40}html:not([data-theme]) #soffio-recording button{background:#1b1b1d;color:#f1f1f2;border-color:#f1f1f2}html:not([data-theme]) #soffio-recording button:hover{background:#2a2a2e}}';
+    bar = d.createElement('section');
+    bar.id = 'soffio-recording';
+    bar.setAttribute('aria-label', 'Recording your visit');
+    p.textContent = 'Can we record how you use our site? We use Microsoft Clarity to see clicks and scrolling, so we can fix what’s confusing. ';
+    link.href = '/privacy/'; link.textContent = 'Privacy Policy';
+    p.appendChild(link);
+    row.appendChild(button('No, thanks', 'no')); row.appendChild(button('Yes, that’s OK', 'yes'));
+    bar.appendChild(css); bar.appendChild(p); bar.appendChild(row);
+    d.body.appendChild(bar);
+  }
+  function ready() {
+    d.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest && e.target.closest('[data-recording-choice]');
+      if (t) ask();
+    });
+    if (!saved() && !signedIn() && w.top === w.self) ask();
+    new w.MutationObserver(function () { if (signedIn()) close(); }).observe(d.documentElement, { attributes: true, attributeFilter: ['data-clarity-mask'] });
+  }
+
+  if (saved() === 'yes') start(); else clearCookies();
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
+})(window, document);
+</script><script>/* Speed: start downloading this address's own code now (scripts/build-pages.mjs). */try{(function(k,m){var s=false;try{var t=k&&JSON.parse(localStorage.getItem(k)||"null");s=!!(t&&(t.access_token||t.refresh_token))}catch(e){}var h=location.hash,p=(h.slice(1)||"/").split("?")[0],home=location.pathname==="/";m.forEach(function(r){if(r[0]!==s||!new RegExp(r[1]).test(home?p:h))return;r[2].forEach(function(f){var l=document.createElement("link");l.rel="modulepreload";l.crossOrigin="";l.href=f;document.head.appendChild(l)})})})("sb-dlymhheyxypuekhiidts-auth-token",[[true,"^#\\/(ads|analytics)(\\b|\\/|\\?|$)",["/assets/ResultsPage-tf_0tUM5.js","/assets/SubmitVideo-CvqNHuoG.js","/assets/checklists-CKFEK0Cz.js","/assets/CreativeThumb-CRLrt1EE.js","/assets/fading-vIBe1B9-.js","/assets/LabsVariation-CCrSGSjP.js","/assets/labels-CI6oFDO7.js","/assets/LeaderboardPage-CXOV51vr.js","/assets/team-stats-D7ewjriS.js","/assets/meta-CWnKYWnp.js","/assets/StoreStats-B3YsV5A4.js","/assets/TierChip-TADjYnkh.js","/assets/top-ads-model-Cy2zLt-W.js","/assets/video-watch-model-CrqP67Qg.js"]],[true,"^#\\/learnings(\\b|\\/|\\?|$)",["/assets/LearningsPage-CEzT2usi.js","/assets/LabsVariation-CCrSGSjP.js","/assets/labels-CI6oFDO7.js","/assets/CreativeThumb-CRLrt1EE.js","/assets/StoreStats-B3YsV5A4.js","/assets/brain-model-C0cd3g3-.js","/assets/team-stats-D7ewjriS.js"]],[true,"^#\\/submissions(\\b|\\/|\\?|$)",["/assets/SubmissionsPage-CyRqRXcr.js","/assets/SubmitVideo-CvqNHuoG.js","/assets/checklists-CKFEK0Cz.js","/assets/CreativeThumb-CRLrt1EE.js","/assets/SubmissionReview-BdDvK8kc.js","/assets/UploadCard-D-lTB_N0.js"]],[true,"^#\\/leaderboard(\\b|\\/|\\?|$)",["/assets/ResultsPage-tf_0tUM5.js","/assets/SubmitVideo-CvqNHuoG.js","/assets/checklists-CKFEK0Cz.js","/assets/CreativeThumb-CRLrt1EE.js","/assets/fading-vIBe1B9-.js","/assets/LabsVariation-CCrSGSjP.js","/assets/labels-CI6oFDO7.js","/assets/LeaderboardPage-CXOV51vr.js","/assets/team-stats-D7ewjriS.js","/assets/meta-CWnKYWnp.js","/assets/StoreStats-B3YsV5A4.js","/assets/TierChip-TADjYnkh.js","/assets/top-ads-model-Cy2zLt-W.js","/assets/video-watch-model-CrqP67Qg.js"]],[true,"^#\\/library(\\/|\\?|$)",["/assets/LibraryPage-Dx3M1GyG.js","/assets/reference-fill-DwPPLnDt.js","/assets/video-watch-model-CrqP67Qg.js"]]])}catch(e){}</script></head><body><div id="root"></div></body></html>

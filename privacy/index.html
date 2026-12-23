@@ -22,13 +22,88 @@ p,li{color:var(--ink);font-size:16px}
 .muted{color:var(--muted)}
 a{color:inherit}
 ul{padding-left:20px}
+.choice{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 </style>
-<script>try{for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))document.documentElement.setAttribute("data-clarity-mask","True")}catch(e){}(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zlm0vxm0ef");</script></head>
+<script>(function (w, d) {
+  var KEY = 'soffio:recording', NINE_MONTHS = 270 * 864e5, bar = null, started = false;
+
+  function saved() {
+    try {
+      var v = JSON.parse(w.localStorage.getItem(KEY) || 'null');
+      return v && (v.answer === 'yes' || v.answer === 'no') && v.at <= Date.now() && Date.now() - v.at < NINE_MONTHS ? v.answer : null;
+    } catch (e) { return null; }
+  }
+  function signedIn() {
+    try { for (var i = 0; i < w.localStorage.length; i++) if (/^sb-.*-auth-token$/.test(w.localStorage.key(i))) return true; } catch (e) { /* storage blocked */ }
+    return d.documentElement.getAttribute('data-clarity-mask') === 'True';
+  }
+  function clearCookies() {
+    var host = w.location.hostname.replace(/^www\./, '');
+    ['_clck', '_clsk'].forEach(function (n) {
+      ['', ';domain=' + host, ';domain=.' + host].forEach(function (where) { d.cookie = n + '=;path=/;max-age=0' + where; });
+    });
+  }
+  function start() {
+    if (started) return;
+    started = true;
+    if (signedIn()) d.documentElement.setAttribute('data-clarity-mask', 'True');
+    w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+    w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    var s = d.createElement('script');
+    s.async = true;
+    s.src = 'https://www.clarity.ms/tag/zlm0vxm0ef';
+    d.head.appendChild(s);
+  }
+  function close() { if (bar) { bar.remove(); bar = null; } }
+  function answer(a) {
+    try { w.localStorage.setItem(KEY, JSON.stringify({ answer: a, at: Date.now() })); } catch (e) { /* asked again next visit */ }
+    close();
+    if (a === 'yes') return start();
+    if (started) { w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); w.clarity('stop'); }
+    clearCookies();
+  }
+  function button(text, a) {
+    var b = d.createElement('button');
+    b.type = 'button'; b.textContent = text;
+    b.addEventListener('click', function () { answer(a); });
+    return b;
+  }
+  function ask() {
+    if (bar) return;
+    var css = d.createElement('style'), p = d.createElement('p'), link = d.createElement('a'), row = d.createElement('div');
+    css.textContent = '#soffio-recording{position:fixed;z-index:2147483000;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));box-sizing:border-box;padding:16px;border:1px solid #d9d9de;border-radius:14px;background:#fff;color:#111112;box-shadow:0 8px 28px rgba(0,0,0,.14);font:15px/1.45 "Hanken Grotesk Variable",system-ui,sans-serif}'
+      + '#soffio-recording p{margin:0 0 12px;color:inherit;font-size:15px}#soffio-recording a{color:inherit;text-decoration:underline}#soffio-recording div{display:flex;gap:8px}'
+      + '#soffio-recording button{flex:1;min-height:44px;padding:0 12px;border:1px solid #111112;border-radius:10px;background:#fff;color:#111112;font:inherit;font-weight:600;cursor:pointer}#soffio-recording button:hover{background:#f1f1f3}#soffio-recording button:focus-visible{outline:3px solid #6b8afd;outline-offset:2px}'
+      + '[data-theme="dark"] #soffio-recording{background:#1b1b1d;color:#f1f1f2;border-color:#3a3a40}[data-theme="dark"] #soffio-recording button{background:#1b1b1d;color:#f1f1f2;border-color:#f1f1f2}[data-theme="dark"] #soffio-recording button:hover{background:#2a2a2e}'
+      + '@media(prefers-color-scheme:dark){html:not([data-theme]) #soffio-recording{background:#1b1b1d;color:#f1f1f2;border-color:#3a3a40}html:not([data-theme]) #soffio-recording button{background:#1b1b1d;color:#f1f1f2;border-color:#f1f1f2}html:not([data-theme]) #soffio-recording button:hover{background:#2a2a2e}}';
+    bar = d.createElement('section');
+    bar.id = 'soffio-recording';
+    bar.setAttribute('aria-label', 'Recording your visit');
+    p.textContent = 'Can we record how you use our site? We use Microsoft Clarity to see clicks and scrolling, so we can fix what’s confusing. ';
+    link.href = '/privacy/'; link.textContent = 'Privacy Policy';
+    p.appendChild(link);
+    row.appendChild(button('No, thanks', 'no')); row.appendChild(button('Yes, that’s OK', 'yes'));
+    bar.appendChild(css); bar.appendChild(p); bar.appendChild(row);
+    d.body.appendChild(bar);
+  }
+  function ready() {
+    d.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest && e.target.closest('[data-recording-choice]');
+      if (t) ask();
+    });
+    if (!saved() && !signedIn() && w.top === w.self) ask();
+    new w.MutationObserver(function () { if (signedIn()) close(); }).observe(d.documentElement, { attributes: true, attributeFilter: ['data-clarity-mask'] });
+  }
+
+  if (saved() === 'yes') start(); else clearCookies();
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
+})(window, document);
+</script></head>
 <body>
 <div class="wrap">
 <header><a class="brand" href="/"><span class="mark">F</span>Soffio</a><a href="/" class="muted">Back to Soffio</a></header>
 <h1>Privacy Policy</h1>
-<p class="muted">Last updated 22 December 2026</p>
+<p class="muted">Last updated 23 December 2026</p>
 
 <p>Soffio is a workspace for writing ad briefs, matching ad results to those briefs, and learning from what worked. This page explains what information Soffio keeps, why, and the choices you have.</p>
 
@@ -44,7 +119,10 @@ ul{padding-left:20px}
 <li><b>GoHighLevel (only if you connect it):</b> for local service brands, Soffio reads deals from GoHighLevel and the ad each lead came from, and keeps only each deal's status, stage, value and matched ad. It never keeps a lead's name, email or phone number. Soffio never writes to GoHighLevel.</li>
 <li><b>Payments:</b> payments are handled by Stripe; Soffio never sees your card number. If Soffio pays you, we keep the email you want payouts sent to.</li>
 <li><b>Share links:</b> when you open a brief someone shared with you, we record your name, email and when you opened it, so the person who shared it can see who has access.</li>
-<li><b>AI features:</b> when you choose an AI feature (such as drafting learnings or ways to iterate), the relevant brief and ad details are sent to the AI provider that runs that feature to produce the result. We count how many times you use AI features each day.</li>
+<li><b>AI features:</b> when you choose an AI feature (such as drafting learnings or ways to iterate), the brief, brand and ad details it needs, including ad results where the feature uses them, are sent to the AI provider that runs that feature to produce the result. We record how often AI features are used and what they cost us.</li>
+<li><b>Time in Soffio:</b> when you're signed in, we count how many minutes a day you use Soffio and note your time zone. This count doesn't include which pages you open or what you write.</li>
+<li><b>Visits to our website:</b> we count visits, sign-ups and clicks on a few buttons, and note which site or link you came from. This count uses a random ID that is gone when you close the tab, not a cookie.</li>
+<li><b>Recordings of how the site is used (only if you say yes):</b> we ask first. If you agree, we use Microsoft Clarity, which uses cookies and similar technology to record clicks, scrolling and mouse movement on our site. When you're signed in, the text on your screen is hidden from these recordings.</li>
 <li><b>Basic technical data:</b> information needed to keep you signed in and to keep the service secure, such as session tokens.</li>
 </ul>
 
@@ -61,9 +139,12 @@ ul{padding-left:20px}
 <ul>
 <li><b>Your team:</b> people the workspace owner adds to the team can see the team's briefs and results.</li>
 <li><b>People you share with:</b> anyone you send a share link to can, after signing in, view and comment on what that link covers.</li>
-<li><b>Service providers</b> that host and run Soffio for us: Supabase (database, file storage and sign-in), GitHub (website hosting), Google (sign-in, if you choose it), Meta (ad results and creating ads, only if you connect it), GoHighLevel (deals, only if you connect it), Stripe (payments), Resend (sending Soffio's notification and summary emails), Anthropic and OpenAI (AI features), Twelve Labs (watching video ads for AI features), Apify (fetching public web pages, reviews and ad videos from links you add), YouTube (public video comments, if you add a YouTube source), Loops (sends our follow-up emails to workspace owners; it receives your email address, first name, workspace name and plan details) and Microsoft Clarity (records how visitors click and scroll on our site so we can make it easier to use; when you're signed in, the text on your screen, such as your briefs and brand data, is hidden from these recordings; see <a href="https://privacy.microsoft.com/privacystatement">Microsoft's privacy statement</a>). They may only use your information to provide their service to us.</li>
+<li><b>Service providers</b> that host and run Soffio for us: Supabase (database, file storage and sign-in), GitHub (website hosting), Cloudflare (delivering and protecting our website), Google (sign-in, if you choose it), Meta (ad results and creating ads, only if you connect it), GoHighLevel (deals, only if you connect it), Stripe (payments), Resend (sending Soffio's notification and summary emails), Amazon Web Services (most AI features), OpenAI (some AI features), Twelve Labs (watching video ads for AI features), Apify (fetching public web pages, reviews and ad videos from links you add), YouTube (public video comments, if you add a YouTube source), Loops (sends our follow-up emails to workspace owners; it receives your email address, first name, workspace name and plan details) and Microsoft Clarity (only if you say yes: records how visitors click and scroll on our site so we can make it easier to use; when you're signed in, the text on your screen, such as your briefs and brand data, is hidden from these recordings; see <a href="https://privacy.microsoft.com/privacystatement">Microsoft's privacy statement</a>). They may only use your information to provide their service to us.</li>
 <li>Authorities, if the law requires it.</li>
 </ul>
+
+<h2>Cookies and tracking</h2>
+<p>We use your browser's storage to keep you signed in and remember your settings. If you say yes to recordings, Microsoft Clarity sets its own cookies to tell visits apart. We ask again after 9 months, and you can change your answer any time: <button type="button" class="choice" data-recording-choice>Change my recording choice</button>. You can block or delete cookies in your browser settings. Soffio doesn't currently respond to browsers' “Do Not Track” signals.</p>
 
 <h2 id="brand-brain">Your brand brain</h2>
 <ul>

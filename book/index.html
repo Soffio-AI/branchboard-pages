@@ -1,9 +1,83 @@
-<!doctype html><html lang="en" data-theme="light"><head><meta charset="UTF-8"/><meta name="color-scheme" content="light dark"/><style>html{background:#fff}@media(prefers-color-scheme:dark){html:not([data-theme="light"]){background:#101011}}html[data-theme="dark"]{background:#101011}</style><script>try{var t=localStorage.getItem("folio:theme");if(t==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content="Book a 20-minute Soffio demo: answer three quick questions, then pick a time."/><meta property="og:type" content="website"/><meta property="og:site_name" content="Soffio"/><meta property="og:url" content="https://soffio.ai/book/"/><meta property="og:title" content="Book a Soffio demo"/><meta property="og:description" content="Book a 20-minute Soffio demo: answer three quick questions, then pick a time."/><meta name="twitter:card" content="summary"/><link rel="icon" href="/favicon.ico?v=3" sizes="32x32"/><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3"/><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"/><title>Book a Soffio demo</title>  <script type="module" crossorigin src="/assets/book-ljz1sxZ8.js"></script>
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="UTF-8"/><meta name="color-scheme" content="light dark"/><style>html{background:#fff}@media(prefers-color-scheme:dark){html:not([data-theme="light"]){background:#101011}}html[data-theme="dark"]{background:#101011}</style><script>try{var t=localStorage.getItem("folio:theme");if(t==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content="Book a 20-minute Soffio demo: answer three quick questions, then pick a time."/><meta property="og:type" content="website"/><meta property="og:site_name" content="Soffio"/><meta property="og:url" content="https://soffio.ai/book/"/><meta property="og:title" content="Book a Soffio demo"/><meta property="og:description" content="Book a 20-minute Soffio demo: answer three quick questions, then pick a time."/><meta name="twitter:card" content="summary"/><link rel="icon" href="/favicon.ico?v=3" sizes="32x32"/><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3"/><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"/><title>Book a Soffio demo</title>  <script type="module" crossorigin src="/assets/book-m7mDV80H.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-B7jIjNVB.js">
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-iJ-6Fn-a.js">
-  <link rel="modulepreload" crossorigin href="/assets/core-B9ZHGdwg.js">
-  <link rel="modulepreload" crossorigin href="/assets/icons-Bb7kepMg.js">
-  <link rel="modulepreload" crossorigin href="/assets/landing-CI9dheCL.js">
+  <link rel="modulepreload" crossorigin href="/assets/core-DdltwD36.js">
+  <link rel="modulepreload" crossorigin href="/assets/icons-Dbr93sl5.js">
+  <link rel="modulepreload" crossorigin href="/assets/landing-_5dU86Xq.js">
   <link rel="stylesheet" crossorigin href="/assets/core-B_FTNA67.css">
   <link rel="stylesheet" crossorigin href="/assets/landing-DNIS8b2D.css">
-<script>try{for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token$/.test(localStorage.key(i)))document.documentElement.setAttribute("data-clarity-mask","True")}catch(e){}(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zlm0vxm0ef");</script></head><body><div id="root"></div></body></html>
+<script>(function (w, d) {
+  var KEY = 'soffio:recording', NINE_MONTHS = 270 * 864e5, bar = null, started = false;
+
+  function saved() {
+    try {
+      var v = JSON.parse(w.localStorage.getItem(KEY) || 'null');
+      return v && (v.answer === 'yes' || v.answer === 'no') && v.at <= Date.now() && Date.now() - v.at < NINE_MONTHS ? v.answer : null;
+    } catch (e) { return null; }
+  }
+  function signedIn() {
+    try { for (var i = 0; i < w.localStorage.length; i++) if (/^sb-.*-auth-token$/.test(w.localStorage.key(i))) return true; } catch (e) { /* storage blocked */ }
+    return d.documentElement.getAttribute('data-clarity-mask') === 'True';
+  }
+  function clearCookies() {
+    var host = w.location.hostname.replace(/^www\./, '');
+    ['_clck', '_clsk'].forEach(function (n) {
+      ['', ';domain=' + host, ';domain=.' + host].forEach(function (where) { d.cookie = n + '=;path=/;max-age=0' + where; });
+    });
+  }
+  function start() {
+    if (started) return;
+    started = true;
+    if (signedIn()) d.documentElement.setAttribute('data-clarity-mask', 'True');
+    w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+    w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    var s = d.createElement('script');
+    s.async = true;
+    s.src = 'https://www.clarity.ms/tag/zlm0vxm0ef';
+    d.head.appendChild(s);
+  }
+  function close() { if (bar) { bar.remove(); bar = null; } }
+  function answer(a) {
+    try { w.localStorage.setItem(KEY, JSON.stringify({ answer: a, at: Date.now() })); } catch (e) { /* asked again next visit */ }
+    close();
+    if (a === 'yes') return start();
+    if (started) { w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); w.clarity('stop'); }
+    clearCookies();
+  }
+  function button(text, a) {
+    var b = d.createElement('button');
+    b.type = 'button'; b.textContent = text;
+    b.addEventListener('click', function () { answer(a); });
+    return b;
+  }
+  function ask() {
+    if (bar) return;
+    var css = d.createElement('style'), p = d.createElement('p'), link = d.createElement('a'), row = d.createElement('div');
+    css.textContent = '#soffio-recording{position:fixed;z-index:2147483000;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));box-sizing:border-box;padding:16px;border:1px solid #d9d9de;border-radius:14px;background:#fff;color:#111112;box-shadow:0 8px 28px rgba(0,0,0,.14);font:15px/1.45 "Hanken Grotesk Variable",system-ui,sans-serif}'
+      + '#soffio-recording p{margin:0 0 12px;color:inherit;font-size:15px}#soffio-recording a{color:inherit;text-decoration:underline}#soffio-recording div{display:flex;gap:8px}'
+      + '#soffio-recording button{flex:1;min-height:44px;padding:0 12px;border:1px solid #111112;border-radius:10px;background:#fff;color:#111112;font:inherit;font-weight:600;cursor:pointer}#soffio-recording button:hover{background:#f1f1f3}#soffio-recording button:focus-visible{outline:3px solid #6b8afd;outline-offset:2px}'
+      + '[data-theme="dark"] #soffio-recording{background:#1b1b1d;color:#f1f1f2;border-color:#3a3a40}[data-theme="dark"] #soffio-recording button{background:#1b1b1d;color:#f1f1f2;border-color:#f1f1f2}[data-theme="dark"] #soffio-recording button:hover{background:#2a2a2e}'
+      + '@media(prefers-color-scheme:dark){html:not([data-theme]) #soffio-recording{background:#1b1b1d;color:#f1f1f2;border-color:#3a3a40}html:not([data-theme]) #soffio-recording button{background:#1b1b1d;color:#f1f1f2;border-color:#f1f1f2}html:not([data-theme]) #soffio-recording button:hover{background:#2a2a2e}}';
+    bar = d.createElement('section');
+    bar.id = 'soffio-recording';
+    bar.setAttribute('aria-label', 'Recording your visit');
+    p.textContent = 'Can we record how you use our site? We use Microsoft Clarity to see clicks and scrolling, so we can fix what’s confusing. ';
+    link.href = '/privacy/'; link.textContent = 'Privacy Policy';
+    p.appendChild(link);
+    row.appendChild(button('No, thanks', 'no')); row.appendChild(button('Yes, that’s OK', 'yes'));
+    bar.appendChild(css); bar.appendChild(p); bar.appendChild(row);
+    d.body.appendChild(bar);
+  }
+  function ready() {
+    d.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest && e.target.closest('[data-recording-choice]');
+      if (t) ask();
+    });
+    if (!saved() && !signedIn() && w.top === w.self) ask();
+    new w.MutationObserver(function () { if (signedIn()) close(); }).observe(d.documentElement, { attributes: true, attributeFilter: ['data-clarity-mask'] });
+  }
+
+  if (saved() === 'yes') start(); else clearCookies();
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
+})(window, document);
+</script></head><body><div id="root"></div></body></html>
