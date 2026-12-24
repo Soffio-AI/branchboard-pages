@@ -1,1 +1,0 @@
-var e=`README.md`,t=1024,n=e=>new Date(e).toISOString().slice(0,10);export{e as n,n as r,t};
