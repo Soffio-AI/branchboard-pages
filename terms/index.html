@@ -15,7 +15,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
 .wrap{max-width:720px;margin:0 auto;padding:32px max(20px,env(safe-area-inset-left,0px)) 80px}
 header{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:32px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
-.mark{width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-size:15px}
+.mark{display:block;width:28px;height:28px}
 h1{font-size:34px;letter-spacing:-.02em;line-height:1.15;margin:0 0 6px}
 h2{font-size:18px;margin:32px 0 8px}
 p,li{color:var(--ink);font-size:16px}
@@ -100,7 +100,7 @@ ul{padding-left:20px}
 </script></head>
 <body>
 <div class="wrap">
-<header><a class="brand" href="/"><span class="mark">F</span>Soffio</a><a href="/" class="muted">Back to Soffio</a></header>
+<header><a class="brand" href="/"><img class="mark" src="/favicon.svg?v=4" width="28" height="28" alt=""/>Soffio</a><a href="/" class="muted">Back to Soffio</a></header>
 <h1>Terms of Service</h1>
 <p class="muted">Last updated 23 December 2026</p>
 
