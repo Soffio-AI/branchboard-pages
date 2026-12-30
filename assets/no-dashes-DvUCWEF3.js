@@ -1,3 +1,0 @@
-var e=/[—–]/,t=/[^\S\r\n]*[—–](?:[^\S\r\n]*[—–])*[^\S\r\n]*/g,n=/[\p{L}\p{N}]/u,r=/[,.;:!?…)\]}”»]/,i=/[([{“‘«]/,a=/[,.;:!?…]/,o=/["'’]/,s=/\s/;function c(c){return e.test(c)?c.replace(t,(e,t,c)=>{let l=c[t-1]??``,u=c[t+e.length]??``;if(!l||l===`
-`||l===`\r`||!u||u===`
-`||u===`\r`)return``;let d=e.replace(/[^—–]/g,``);if(d.length===1&&/[\d%]/.test(l)&&/[\d$€£¥]/.test(u)&&(e===d||d===`–`)||e===`–`&&n.test(l)&&n.test(u))return`-`;let f=c[t+e.length+1]??``,p=c[t-2]??``;return r.test(u)||o.test(u)&&!n.test(f)||i.test(l)||o.test(l)&&(!p||s.test(p)||i.test(p))?``:a.test(l)||(r.test(l)||o.test(l))&&a.test(p)?` `:`, `}):c}export{c as t};
