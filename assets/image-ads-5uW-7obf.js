@@ -1,0 +1,1 @@
+import{Go as e,da as t}from"./workspace-common-CEOb1i4p.js";var n=()=>t(e()?.profile.plan);export{n as t};
