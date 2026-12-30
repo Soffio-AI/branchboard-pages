@@ -1,1 +1,0 @@
-var e=e=>e===`founder`,t=(e,t)=>`/edit/${e}/${encodeURIComponent(t)}`;export{e as n,t};
