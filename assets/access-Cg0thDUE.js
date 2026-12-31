@@ -1,1 +1,0 @@
-import{Jt as e,L as t}from"./core-UPEs8DZH.js";var n=t=>e(t),r=(r,i=t)=>n(r)&&(i===`everyone`||i===`founder`&&e(r)),i=(e,t)=>`/edit/${e}/${encodeURIComponent(t)}`;export{i as n,n as r,r as t};

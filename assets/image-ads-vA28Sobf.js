@@ -1,0 +1,1 @@
+import{$o as e,ha as t}from"./workspace-common-D1CB4FQO.js";var n=()=>t(e()?.profile.plan);export{n as t};
