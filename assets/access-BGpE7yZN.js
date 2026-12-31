@@ -1,0 +1,1 @@
+import{I as e}from"./core-6Yk_ccC7.js";var t=e=>e===`founder`,n=(n,r=e)=>t(n)&&(r===`everyone`||r===`founder`&&n===`founder`),r=(e,t)=>`/edit/${e}/${encodeURIComponent(t)}`;export{r as n,t as r,n as t};

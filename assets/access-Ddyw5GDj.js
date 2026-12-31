@@ -1,1 +1,0 @@
-var e=e=>e===`founder`,t=(t,n=`off`)=>e(t)&&(n===`everyone`||n===`founder`&&t===`founder`),n=(e,t)=>`/edit/${e}/${encodeURIComponent(t)}`;export{n,e as r,t};
