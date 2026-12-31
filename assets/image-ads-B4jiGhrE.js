@@ -1,1 +1,0 @@
-import{$o as e,ha as t}from"./workspace-common-CPP8Q4_o.js";var n=()=>t(e()?.profile.plan);export{n as t};
