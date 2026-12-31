@@ -1,1 +1,0 @@
-import{ha as e,qo as t}from"./workspace-common-CBI3c0ED.js";var n=()=>e(t()?.profile.plan);export{n as t};
