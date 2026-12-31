@@ -1,0 +1,1 @@
+var e=`meta_ads`,t=`Comments on our ads`;`${5e4.toLocaleString(`en-US`)}`;export{t as n,e as t};

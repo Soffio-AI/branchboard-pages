@@ -1,0 +1,1 @@
+var e=`/assets/archivo-black-latin-400-normal-7QwfisbE.woff2`;export{e as t};

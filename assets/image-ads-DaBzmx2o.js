@@ -1,1 +1,0 @@
-import{Zo as e,ha as t}from"./workspace-common-Dfk5c6C5.js";var n=()=>t(e()?.profile.plan);export{n as t};
