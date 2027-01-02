@@ -1,1 +1,0 @@
-import{es as e,ga as t}from"./workspace-common-CiP8cmNi.js";var n=()=>t(e()?.profile.plan);export{n as t};
