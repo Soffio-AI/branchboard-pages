@@ -1,1 +1,0 @@
-import{_a as e,ts as t}from"./workspace-common-CksfPkuJ.js";var n=()=>e(t()?.profile.plan);export{n as t};

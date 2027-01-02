@@ -1,0 +1,1 @@
+import{N as e,Wt as t}from"./core-BYe6xeAA.js";var n=e=>t(e),r=(r,i=e)=>n(r)&&(i===`everyone`||i===`founder`&&t(r)),i=(e,t)=>`/edit/${e}/${encodeURIComponent(t)}`;export{i as n,n as r,r as t};
